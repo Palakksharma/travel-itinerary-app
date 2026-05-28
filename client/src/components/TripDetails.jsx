@@ -166,7 +166,7 @@ export default function TripDetails() {
   const { data: trip, isLoading: loading, error: fetchError } = useQuery({
     queryKey: ['trip', id],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:5001/api/trips/${id}`);
+      const res = await axios.get(`/api/trips/${id}`);
       return res.data.data;
     },
     enabled: !!user && !!id,
@@ -183,7 +183,7 @@ export default function TripDetails() {
     if (!id || !user) return;
     const fetchChatHistory = async () => {
       try {
-        const res = await axios.get(`http://localhost:5001/api/trips/${id}/chat`);
+        const res = await axios.get(`/api/trips/${id}/chat`);
         if (res.data.success) {
           setChatMessages(res.data.data);
         }
@@ -198,7 +198,7 @@ export default function TripDetails() {
   useEffect(() => {
     if (!id || !currentUser) return;
 
-    const socket = io('http://localhost:5001');
+    const socket = io('');
     chatSocketRef.current = socket;
 
     socket.emit('join_trip', id);
@@ -335,7 +335,7 @@ export default function TripDetails() {
     } else if (mapActivities.length === 0 && trip.destination) {
       const geocodeDestination = async () => {
         try {
-          const res = await axios.get('http://localhost:5001/api/trips/geocode', {
+          const res = await axios.get('/api/trips/geocode', {
             params: { q: trip.destination }
           });
           if (res.data && res.data.success && res.data.data.length > 0) {
@@ -378,7 +378,7 @@ export default function TripDetails() {
       // 1. Try to load and draw cover image if present
       if (trip.coverImage) {
         try {
-          const imageUrl = `http://localhost:5001${trip.coverImage}`;
+          const imageUrl = `${trip.coverImage}`;
           const base64Img = await new Promise((resolve, reject) => {
             const img = new Image();
             img.crossOrigin = 'Anonymous';
@@ -562,7 +562,7 @@ export default function TripDetails() {
   // 2. Add Activity Mutation
   const addActivityMutation = useMutation({
     mutationFn: async ({ title, time, cost, location, latitude, longitude }) => {
-      const res = await axios.post(`http://localhost:5001/api/trips/${id}/activity`, {
+      const res = await axios.post(`/api/trips/${id}/activity`, {
         title,
         time,
         cost,
@@ -596,7 +596,7 @@ export default function TripDetails() {
 
     if (locTrim) {
       try {
-        const geoRes = await axios.get(`http://localhost:5001/api/trips/geocode`, {
+        const geoRes = await axios.get(`/api/trips/geocode`, {
           params: { q: locTrim }
         });
         if (geoRes.data && geoRes.data.success && geoRes.data.data.length > 0) {
@@ -621,7 +621,7 @@ export default function TripDetails() {
   // 3. Add Expense Mutation (supports FormData for receipt uploads)
   const addExpenseMutation = useMutation({
     mutationFn: async (formData) => {
-      const res = await axios.post(`http://localhost:5001/api/trips/${id}/expense`, formData, {
+      const res = await axios.post(`/api/trips/${id}/expense`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       return res.data;
@@ -659,7 +659,7 @@ export default function TripDetails() {
   // Delete Activity Mutation
   const deleteActivityMutation = useMutation({
     mutationFn: async (activityId) => {
-      const res = await axios.delete(`http://localhost:5001/api/trips/${id}/activity/${activityId}`);
+      const res = await axios.delete(`/api/trips/${id}/activity/${activityId}`);
       return res.data;
     },
     onSuccess: () => {
@@ -680,7 +680,7 @@ export default function TripDetails() {
   // Delete Expense Mutation
   const deleteExpenseMutation = useMutation({
     mutationFn: async (expenseId) => {
-      const res = await axios.delete(`http://localhost:5001/api/trips/${id}/expense/${expenseId}`);
+      const res = await axios.delete(`/api/trips/${id}/expense/${expenseId}`);
       return res.data;
     },
     onSuccess: () => {
@@ -701,7 +701,7 @@ export default function TripDetails() {
   // Toggle Upvote Mutation
   const toggleUpvoteMutation = useMutation({
     mutationFn: async (activityId) => {
-      const res = await axios.put(`http://localhost:5001/api/trips/${id}/activity/${activityId}/upvote`);
+      const res = await axios.put(`/api/trips/${id}/activity/${activityId}/upvote`);
       return res.data;
     },
     onSuccess: () => {
@@ -716,7 +716,7 @@ export default function TripDetails() {
   // Add Comment Mutation
   const addCommentMutation = useMutation({
     mutationFn: async ({ activityId, text }) => {
-      const res = await axios.post(`http://localhost:5001/api/trips/${id}/activity/${activityId}/comment`, { text });
+      const res = await axios.post(`/api/trips/${id}/activity/${activityId}/comment`, { text });
       return res.data;
     },
     onSuccess: () => {
@@ -731,7 +731,7 @@ export default function TripDetails() {
   // Delete Comment Mutation
   const deleteCommentMutation = useMutation({
     mutationFn: async ({ activityId, commentId }) => {
-      const res = await axios.delete(`http://localhost:5001/api/trips/${id}/activity/${activityId}/comment/${commentId}`);
+      const res = await axios.delete(`/api/trips/${id}/activity/${activityId}/comment/${commentId}`);
       return res.data;
     },
     onSuccess: () => {
@@ -748,7 +748,7 @@ export default function TripDetails() {
     mutationFn: async ({ item, assignedTo }) => {
       const payload = { item };
       if (assignedTo) payload.assignedTo = assignedTo;
-      const res = await axios.post(`http://localhost:5001/api/trips/${id}/packing`, payload);
+      const res = await axios.post(`/api/trips/${id}/packing`, payload);
       return res.data;
     },
     onSuccess: () => {
@@ -764,7 +764,7 @@ export default function TripDetails() {
 
   const togglePackingMutation = useMutation({
     mutationFn: async ({ itemId, checked }) => {
-      const res = await axios.put(`http://localhost:5001/api/trips/${id}/packing/${itemId}/check`, { checked });
+      const res = await axios.put(`/api/trips/${id}/packing/${itemId}/check`, { checked });
       return res.data;
     },
     onSuccess: () => {
@@ -778,7 +778,7 @@ export default function TripDetails() {
 
   const deletePackingMutation = useMutation({
     mutationFn: async (itemId) => {
-      const res = await axios.delete(`http://localhost:5001/api/trips/${id}/packing/${itemId}`);
+      const res = await axios.delete(`/api/trips/${id}/packing/${itemId}`);
       return res.data;
     },
     onSuccess: () => {
@@ -792,7 +792,7 @@ export default function TripDetails() {
 
   const settleMemberMutation = useMutation({
     mutationFn: async ({ memberId, settled }) => {
-      const res = await axios.put(`http://localhost:5001/api/trips/${id}/settle-member`, { memberId, settled });
+      const res = await axios.put(`/api/trips/${id}/settle-member`, { memberId, settled });
       return res.data;
     },
     onSuccess: () => {
@@ -807,7 +807,7 @@ export default function TripDetails() {
   // Add Diary Entry Mutation
   const addDiaryEntryMutation = useMutation({
     mutationFn: async (formData) => {
-      const res = await axios.post(`http://localhost:5001/api/trips/${id}/diary`, formData, {
+      const res = await axios.post(`/api/trips/${id}/diary`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       return res.data;
@@ -844,7 +844,7 @@ export default function TripDetails() {
   // Delete Diary Entry Mutation
   const deleteDiaryEntryMutation = useMutation({
     mutationFn: async (entryId) => {
-      const res = await axios.delete(`http://localhost:5001/api/trips/${id}/diary/${entryId}`);
+      const res = await axios.delete(`/api/trips/${id}/diary/${entryId}`);
       return res.data;
     },
     onSuccess: () => {
@@ -886,7 +886,7 @@ export default function TripDetails() {
   // 4. Delete Trip Mutation
   const deleteTripMutation = useMutation({
     mutationFn: async () => {
-      await axios.delete(`http://localhost:5001/api/trips/${id}`);
+      await axios.delete(`/api/trips/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['trips'] });
@@ -967,7 +967,7 @@ export default function TripDetails() {
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `url(http://localhost:5001${trip.coverImage})`,
+              backgroundImage: `url(${trip.coverImage})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               filter: 'blur(18px) brightness(0.65)',
@@ -977,7 +977,7 @@ export default function TripDetails() {
           />
           {/* Complete uncropped foreground image */}
           <img
-            src={`http://localhost:5001${trip.coverImage}`}
+            src={`${trip.coverImage}`}
             alt={`${trip.title} cover`}
             style={{
               ...styles.heroBannerImage,
@@ -1893,7 +1893,7 @@ export default function TripDetails() {
                             </span>
                             {!isSettlement && exp.receiptUrl && (
                               <a
-                                href={`http://localhost:5001${exp.receiptUrl}`}
+                                href={`${exp.receiptUrl}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
@@ -2348,7 +2348,7 @@ export default function TripDetails() {
                         {entry.mediaUrl && (
                           <div style={{ width: '100%', height: '200px', overflow: 'hidden', position: 'relative' }}>
                             <img
-                              src={`http://localhost:5001${entry.mediaUrl}`}
+                              src={`${entry.mediaUrl}`}
                               alt="Memory"
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
@@ -2612,7 +2612,7 @@ export default function TripDetails() {
                 }}>
                   {selectedPostcardEntry.mediaUrl ? (
                     <img
-                      src={`http://localhost:5001${selectedPostcardEntry.mediaUrl}`}
+                      src={`${selectedPostcardEntry.mediaUrl}`}
                       alt="Polaroid"
                       style={{
                         width: '100%',

@@ -18,7 +18,7 @@ export default function Register() {
     setIsLoading(true);
 
     try {
-      await axios.post('http://localhost:5001/api/auth/register', {
+      await axios.post('/api/auth/register', {
         name,
         email,
         password,

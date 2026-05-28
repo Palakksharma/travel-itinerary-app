@@ -18,7 +18,7 @@ export default function Dashboard() {
   const { data: trips = [], isLoading: loading, error: fetchError } = useQuery({
     queryKey: ['trips'],
     queryFn: async () => {
-      const res = await axios.get('http://localhost:5001/api/trips');
+      const res = await axios.get('/api/trips');
       return res.data.data;
     },
     enabled: !!user,
@@ -33,7 +33,7 @@ export default function Dashboard() {
   // 2. Delete Trip Mutation
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
-      await axios.delete(`http://localhost:5001/api/trips/${id}`);
+      await axios.delete(`/api/trips/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['trips'] });
@@ -53,7 +53,7 @@ export default function Dashboard() {
   // 3. Join Trip Mutation
   const joinMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await axios.post(`http://localhost:5001/api/trips/${id}/join`);
+      const res = await axios.post(`/api/trips/${id}/join`);
       return res.data;
     },
     onSuccess: () => {
@@ -76,7 +76,7 @@ export default function Dashboard() {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:5001/api/auth/logout');
+      await axios.post('/api/auth/logout');
     } catch (err) {
       console.error('Error logging out:', err);
     }
@@ -184,7 +184,7 @@ export default function Dashboard() {
                 {/* Cover Image / Gradient Banner */}
                 {trip.coverImage ? (
                   <img
-                    src={`http://localhost:5001${trip.coverImage}`}
+                    src={`${trip.coverImage}`}
                     alt={`${trip.title} cover`}
                     style={styles.cardCoverImage}
                   />

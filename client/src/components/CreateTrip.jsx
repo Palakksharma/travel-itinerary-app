@@ -81,7 +81,7 @@ export default function CreateTrip() {
       formData.append('endDate', endDate);
       if (coverFile) formData.append('coverImage', coverFile);
 
-      await axios.post('http://localhost:5001/api/trips', formData, {
+      await axios.post('/api/trips', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

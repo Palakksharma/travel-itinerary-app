@@ -43,7 +43,7 @@ function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:5001/api/auth/logout');
+      await axios.post('/api/auth/logout');
     } catch (err) {
       console.error('Error logging out from server:', err);
     }

@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 
-const API_BASE = 'http://localhost:5001';
+const API_BASE = '';
 
 export default function EditTrip() {
   const queryClient = useQueryClient();
