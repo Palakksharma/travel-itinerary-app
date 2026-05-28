@@ -23,11 +23,11 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: {
     directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com"],
-      fontSrc: ["'self'", "data:"],
-      imgSrc: [
+      "default-src": ["'self'"],
+      "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com"],
+      "font-src": ["'self'", "data:"],
+      "img-src": [
         "'self'", 
         "data:", 
         "blob:", 
@@ -35,7 +35,7 @@ app.use(helmet({
         "https://cdnjs.cloudflare.com",
         "https://*.openstreetmap.org"
       ],
-      connectSrc: ["'self'", "ws:", "wss:", "http://localhost:*"],
+      "connect-src": ["'self'", "ws:", "wss:", "http://localhost:*"],
     }
   }
 }));
