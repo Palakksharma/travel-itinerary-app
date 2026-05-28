@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Collaborative Travel Itinerary App monorepo",
   "scripts": {
-    "install-all": "npm install --prefix client --legacy-peer-deps && npm install --prefix server",
-    "build": "npm install --prefix client --legacy-peer-deps && npm run build --prefix client && npm install --prefix server",
+    "install-all": "npm install --prefix client --legacy-peer-deps --production=false && npm install --prefix server",
+    "build": "npm install --prefix client --legacy-peer-deps --production=false && npm run build --prefix client && npm install --prefix server",
     "start": "npm start --prefix server"
   }
 }
