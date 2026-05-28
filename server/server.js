@@ -19,9 +19,25 @@ connectDB();
 // ─── Express App ──────────────────────────────────────────────────────────────
 const app = express();
 
-// ─── Security Middlewares ────────────────────────────────────────────────────
 app.use(helmet({
-  crossOriginResourcePolicy: { policy: 'cross-origin' }
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com"],
+      fontSrc: ["'self'", "data:"],
+      imgSrc: [
+        "'self'", 
+        "data:", 
+        "blob:", 
+        "https://*.basemaps.cartocdn.com", 
+        "https://cdnjs.cloudflare.com",
+        "https://*.openstreetmap.org"
+      ],
+      connectSrc: ["'self'", "ws:", "wss:", "http://localhost:*"],
+    }
+  }
 }));
 
 const corsOptions = {
