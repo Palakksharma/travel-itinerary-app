@@ -39,9 +39,16 @@ app.use(cookieParser());
 // ─── Static Files — Uploaded Images ─────────────────────────────────────────
 import { fileURLToPath } from 'url';
 import path from 'path';
+import fs from 'fs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+const uploadDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+app.use('/uploads', express.static(uploadDir));
 
 // ─── API Routes ──────────────────────────────────────────────────────────────
 import authRoutes from './routes/authRoutes.js';

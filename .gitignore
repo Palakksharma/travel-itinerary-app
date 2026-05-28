@@ -42,7 +42,8 @@ lerna-debug.log*
 Thumbs.db
 
 # User uploaded assets
-server/uploads/
+server/uploads/*
+!server/uploads/.gitkeep
 
 # Temporary scratch folder
 scratch/

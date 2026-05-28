@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { getMediaUrl } from '../config.js';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -184,7 +185,7 @@ export default function Dashboard() {
                 {/* Cover Image / Gradient Banner */}
                 {trip.coverImage ? (
                   <img
-                    src={`${trip.coverImage}`}
+                    src={getMediaUrl(trip.coverImage)}
                     alt={`${trip.title} cover`}
                     style={styles.cardCoverImage}
                   />

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import html2canvas from 'html2canvas';
+import { getMediaUrl } from '../config.js';
 
 const categoryColors = {
   Transport: { color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.1)' },
@@ -317,7 +318,7 @@ export default function SharedTripDetails() {
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `url(${trip.coverImage})`,
+              backgroundImage: `url(${getMediaUrl(trip.coverImage)})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               filter: 'blur(18px) brightness(0.65)',
@@ -327,7 +328,7 @@ export default function SharedTripDetails() {
           />
           {/* Complete uncropped foreground image */}
           <img
-            src={`${trip.coverImage}`}
+            src={getMediaUrl(trip.coverImage)}
             alt={`${trip.title} cover`}
             style={{
               ...styles.heroBannerImage,
@@ -1023,7 +1024,7 @@ export default function SharedTripDetails() {
                             </span>
                             {exp.receiptUrl && (
                               <a
-                                href={`${exp.receiptUrl}`}
+                                href={getMediaUrl(exp.receiptUrl)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
@@ -1232,7 +1233,7 @@ export default function SharedTripDetails() {
                         {entry.mediaUrl && (
                           <div style={{ width: '100%', height: '200px', overflow: 'hidden', position: 'relative' }}>
                             <img
-                              src={`${entry.mediaUrl}`}
+                              src={getMediaUrl(entry.mediaUrl)}
                               alt="Memory"
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
@@ -1479,7 +1480,7 @@ export default function SharedTripDetails() {
                 }}>
                   {selectedPostcardEntry.mediaUrl ? (
                     <img
-                      src={`${selectedPostcardEntry.mediaUrl}`}
+                      src={getMediaUrl(selectedPostcardEntry.mediaUrl)}
                       alt="Polaroid"
                       style={{
                         width: '100%',

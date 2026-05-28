@@ -8,6 +8,7 @@ import autoTable from 'jspdf-autotable';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import html2canvas from 'html2canvas';
+import { getMediaUrl } from '../config.js';
 
 const categoryColors = {
   Transport: { color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.1)' },
@@ -378,7 +379,7 @@ export default function TripDetails() {
       // 1. Try to load and draw cover image if present
       if (trip.coverImage) {
         try {
-          const imageUrl = `${trip.coverImage}`;
+          const imageUrl = getMediaUrl(trip.coverImage);
           const base64Img = await new Promise((resolve, reject) => {
             const img = new Image();
             img.crossOrigin = 'Anonymous';
@@ -967,7 +968,7 @@ export default function TripDetails() {
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `url(${trip.coverImage})`,
+              backgroundImage: `url(${getMediaUrl(trip.coverImage)})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               filter: 'blur(18px) brightness(0.65)',
@@ -977,7 +978,7 @@ export default function TripDetails() {
           />
           {/* Complete uncropped foreground image */}
           <img
-            src={`${trip.coverImage}`}
+            src={getMediaUrl(trip.coverImage)}
             alt={`${trip.title} cover`}
             style={{
               ...styles.heroBannerImage,
@@ -1893,7 +1894,7 @@ export default function TripDetails() {
                             </span>
                             {!isSettlement && exp.receiptUrl && (
                               <a
-                                href={`${exp.receiptUrl}`}
+                                href={getMediaUrl(exp.receiptUrl)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
@@ -2348,7 +2349,7 @@ export default function TripDetails() {
                         {entry.mediaUrl && (
                           <div style={{ width: '100%', height: '200px', overflow: 'hidden', position: 'relative' }}>
                             <img
-                              src={`${entry.mediaUrl}`}
+                              src={getMediaUrl(entry.mediaUrl)}
                               alt="Memory"
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
@@ -2612,7 +2613,7 @@ export default function TripDetails() {
                 }}>
                   {selectedPostcardEntry.mediaUrl ? (
                     <img
-                      src={`${selectedPostcardEntry.mediaUrl}`}
+                      src={getMediaUrl(selectedPostcardEntry.mediaUrl)}
                       alt="Polaroid"
                       style={{
                         width: '100%',

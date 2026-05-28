@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-
-const API_BASE = '';
+import { getMediaUrl } from '../config.js';
 
 export default function EditTrip() {
   const queryClient = useQueryClient();
@@ -29,7 +28,7 @@ export default function EditTrip() {
 
     const fetchTripDetails = async () => {
       try {
-        const res = await axios.get(`${API_BASE}/api/trips/${id}`);
+        const res = await axios.get(`/api/trips/${id}`);
         const trip = res.data.data;
         setTitle(trip.title);
         setDestination(trip.destination);
@@ -80,7 +79,7 @@ export default function EditTrip() {
   };
 
   // The "active" image shown is: new preview > existing DB image > none
-  const displayImage = coverPreview || (existingCover ? `${API_BASE}${existingCover}` : null);
+  const displayImage = coverPreview || (existingCover ? getMediaUrl(existingCover) : null);
 
   // ── Form submit ─────────────────────────────────────────────────────────────
   const handleSubmit = async (e) => {
@@ -107,7 +106,7 @@ export default function EditTrip() {
       formData.append('endDate', endDate);
       if (coverFile) formData.append('coverImage', coverFile);
 
-      await axios.put(`${API_BASE}/api/trips/${id}`, formData, {
+      await axios.put(`/api/trips/${id}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
